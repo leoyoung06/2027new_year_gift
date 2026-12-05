@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07060b" />
   <title>2026 · 予你星河 — 3D 沉浸式跨年记忆长廊</title>
   
   <!-- 引入优雅衬线体与现代无衬线体 -->
@@ -34,6 +38,7 @@
 
     html, body {
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
       background-color: var(--bg-dark);
@@ -185,8 +190,65 @@
       color: #3f2d44;
       letter-spacing: 0.14em;
       line-height: 1.85;
-      margin-bottom: 2.1rem;
+      margin-bottom: 1.35rem;
       font-weight: 400;
+    }
+
+    .prologue-countdown {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 0.75rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.28);
+    }
+
+    .countdown-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      color: #5b3f5f;
+      margin-bottom: 0.45rem;
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 44px;
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #2b1e30;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      color: #6e4f68;
+      margin-top: 2px;
+    }
+
+    .countdown-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: #8c5a74;
+      margin-bottom: 10px;
+      opacity: 0.7;
     }
 
     .enter-btn {
@@ -221,7 +283,7 @@
       top: max(1rem, env(safe-area-inset-top));
       left: 1.25rem;
       right: 1.25rem;
-      z-index: 15;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -304,7 +366,7 @@
       right: 0.85rem;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 15;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -456,17 +518,17 @@
     }
 
     /* ==========================================================================
-       5. 终幕零点献礼面板
+       5. 终幕零点献礼面板（非固定流式布局，避免遮挡 3D 粉金爱心）
        ========================================================================== */
     #finale-overlay {
       position: fixed;
       inset: 0;
       z-index: 16;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: max(4.5rem, env(safe-area-inset-top)) 1.5rem max(2.2rem, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      padding: 0 1.5rem max(2.8rem, env(safe-area-inset-bottom));
       pointer-events: none;
       opacity: 0;
       transition: opacity 1.1s ease;
@@ -474,6 +536,17 @@
 
     #finale-overlay.visible {
       opacity: 1;
+      pointer-events: auto;
+    }
+
+    .finale-stage {
+      min-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: max(4.5rem, env(safe-area-inset-top));
+      padding-bottom: 1.2rem;
     }
 
     .finale-top-text {
@@ -491,8 +564,8 @@
       font-size: clamp(2.4rem, 9vw, 3.6rem);
       font-weight: 400;
       letter-spacing: 0.28em;
-      color: var(--gold-primary);
-      text-shadow: 0 0 30px rgba(243, 213, 155, 0.55);
+      color: #f6b8c4;
+      text-shadow: 0 0 30px rgba(246, 184, 196, 0.55);
     }
 
     .finale-caption {
@@ -502,16 +575,33 @@
       margin-top: 0.35rem;
     }
 
+    .finale-scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.72;
+      animation: swipeFloat 2.2s ease-in-out infinite;
+    }
+
+    .finale-scroll-cue span {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: rgba(246, 184, 196, 0.88);
+    }
+
     .finale-bottom-card {
-      pointer-events: auto;
+      position: relative;
+      margin: 0 auto;
       text-align: center;
       max-width: 380px;
-      padding: 1.35rem 1.6rem;
+      padding: 1.4rem 1.6rem;
       border-radius: 22px;
-      background: rgba(14, 12, 22, 0.62);
-      border: 1px solid rgba(243, 213, 155, 0.26);
+      background: rgba(14, 12, 22, 0.68);
+      border: 1px solid rgba(246, 184, 196, 0.32);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
     }
 
     .finale-wish {
@@ -682,6 +772,30 @@
       <h1 class="prologue-title">2026 · 予你星河</h1>
       <div class="prologue-divider"></div>
       <p class="prologue-subtitle">甜蜜 · 销魂 · 璀璨 · 复杂 · 成长 · 梦幻<br>十二帧油彩与星光，封存我们的这一年</p>
+      <div class="prologue-countdown" id="prologue-countdown">
+        <div class="countdown-label" id="countdown-label">距离 2027 跨年零点</div>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-text">DAYS</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-text">HRS</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-text">MIN</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-text">SEC</span>
+          </div>
+        </div>
+      </div>
       <button id="enter-btn" class="enter-btn">轻触开启星河</button>
     </div>
   </section>
@@ -693,6 +807,12 @@
       <span class="hud-mood-tag" id="hud-mood">第一幕 · 甜蜜与梦幻</span>
     </div>
     <div class="hud-controls">
+      <!-- 全屏切换按钮 -->
+      <button id="fullscreen-toggle-btn" class="icon-btn" title="全屏沉浸模式">
+        <svg id="fullscreen-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </button>
       <!-- 自定义素材与文案预览按钮 -->
       <button id="open-customizer-btn" class="icon-btn" title="替换照片、音乐与文案">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -710,7 +830,7 @@
     </div>
   </header>
 
-  <!-- 3. 右侧月份导航刻度 -->
+  <!-- 3. 右侧月份刻度时间轴 -->
   <nav class="timeline-rail" id="timeline-rail"></nav>
 
   <!-- 4. 底部滑动引导 -->
@@ -729,11 +849,16 @@
     <p class="detail-quote" id="detail-quote">一月的空气还带着清冽的寒意，可记忆里的光却从那一刻开始变得温柔而甜美。</p>
   </aside>
 
-  <!-- 6. 第12张之后的零点终幕献礼 -->
+  <!-- 6. 第12张之后的零点终幕献礼（非固定布局，可下滑查看寄语） -->
   <section id="finale-overlay">
-    <div class="finale-top-text">
-      <div class="finale-year">2027</div>
-      <div class="finale-caption">跨年快乐 · 愿新岁依然璀璨</div>
+    <div class="finale-stage" id="finale-stage">
+      <div class="finale-top-text">
+        <div class="finale-year">2027</div>
+        <div class="finale-caption">跨年快乐 · 愿新岁依然璀璨</div>
+      </div>
+      <div class="finale-scroll-cue">
+        <span>轻触星心 · 向下滑动查看寄语</span>
+      </div>
     </div>
     <div class="finale-bottom-card">
       <p class="finale-wish">
@@ -962,7 +1087,6 @@
 
             float t = u_time * 0.16;
 
-            // 多层域扭曲模拟油彩与水彩在画布上泼墨交融的笔触纹理
             vec2 q = vec2(0.0);
             q.x = fbm(p + vec2(0.0, 0.0) + t * 0.6);
             q.y = fbm(p + vec2(5.2, 1.3) - t * 0.45);
@@ -973,27 +1097,23 @@
 
             float f = fbm(p + 3.2 * r);
 
-            // 调色盘：天蓝色 (#5bc0eb / #80d0f4)、靓粉色 (#ff70a6 / #ff9ebb)、暖奶白、微弱香槟金
-            vec3 skyBlue     = vec3(0.357, 0.753, 0.922); // #5bc0eb
-            vec3 softSky     = vec3(0.580, 0.855, 0.975); // #94daf9
-            vec3 vibrantPink = vec3(1.000, 0.439, 0.651); // #ff70a6
-            vec3 pastelPink  = vec3(1.000, 0.680, 0.805); // #ffadcd
-            vec3 warmCream   = vec3(0.992, 0.955, 0.935); // 暖奶白
-            vec3 champGold   = vec3(0.975, 0.855, 0.635); // 微弱香槟金流光
+            vec3 skyBlue     = vec3(0.357, 0.753, 0.922);
+            vec3 softSky     = vec3(0.580, 0.855, 0.975);
+            vec3 vibrantPink = vec3(1.000, 0.439, 0.651);
+            vec3 pastelPink  = vec3(1.000, 0.680, 0.805);
+            vec3 warmCream   = vec3(0.992, 0.955, 0.935);
+            vec3 champGold   = vec3(0.975, 0.855, 0.635);
 
-            // 颜料层叠混色
             vec3 col = mix(skyBlue, vibrantPink, clamp(f * f * 2.2, 0.0, 1.0));
             col = mix(col, softSky, clamp(length(q) * 0.72, 0.0, 1.0));
             col = mix(col, pastelPink, clamp(r.x * 1.15, 0.0, 1.0));
 
-            // 泼墨高光与油画厚涂边缘质感
             float highlight = smoothstep(0.58, 0.92, fbm(p * 1.8 + r * 2.5));
             col = mix(col, warmCream, highlight * 0.68);
 
             float goldVein = smoothstep(0.74, 0.95, sin(r.y * 6.2831 + f * 4.0) * 0.5 + 0.5);
             col = mix(col, champGold, goldVein * 0.32);
 
-            // 轻微增加画布油彩笔触颗粒明暗立体感
             float brushRelief = fbm(p * 8.0 + r * 4.0);
             col += (brushRelief - 0.5) * 0.065;
 
@@ -1210,7 +1330,7 @@
         this.started = false;
         this.scrollProgress = 0;
         this.targetProgress = 0;
-        this.maxProgress = 13.0;
+        this.maxProgress = 12.8;
         this.activeCardIndex = -1;
         this.isFinale = false;
         this.heartPulseBoost = 0;
@@ -1220,6 +1340,7 @@
         this.startY = 0;
         this.startX = 0;
         this.pointerMoved = false;
+        this.finaleTouchStartY = 0;
         this.pointerNDC = new THREE.Vector2(-99, -99);
         this.parallaxTarget = { x: 0, y: 0 };
         this.parallaxCurrent = { x: 0, y: 0 };
@@ -1229,10 +1350,16 @@
         this.clock = new THREE.Clock();
         this.raycaster = new THREE.Raycaster();
 
+        // 粉金色爱心调色盘
+        this.heartRosePink = new THREE.Color('#ff8fb3');
+        this.heartChampGold = new THREE.Color('#f6d094');
+        this.heartLightColor = new THREE.Color('#f6b0b8');
+
         this.initScene();
         this.initPostProcessing();
         this.initStarfield();
         this.initMemoryCards();
+        this.initCountdown();
         this.initTimelineUI();
         this.initQuoteEditorUI();
         this.bindEvents();
@@ -1242,6 +1369,93 @@
         };
 
         this.animate();
+      }
+
+      initCountdown() {
+        const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        const labelEl = document.getElementById('countdown-label');
+        const gridEl = document.getElementById('countdown-grid');
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl = document.getElementById('cd-mins');
+        const secsEl = document.getElementById('cd-secs');
+
+        const update = () => {
+          const diff = targetTime - Date.now();
+          if (diff <= 0) {
+            labelEl.textContent = '2027 · 新年已至 · HAPPY NEW YEAR';
+            labelEl.style.marginBottom = '0';
+            gridEl.style.display = 'none';
+            if (this.countdownTimer) clearInterval(this.countdownTimer);
+            return;
+          }
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          daysEl.textContent = String(days).padStart(2, '0');
+          hoursEl.textContent = String(hours).padStart(2, '0');
+          minsEl.textContent = String(mins).padStart(2, '0');
+          secsEl.textContent = String(secs).padStart(2, '0');
+        };
+
+        update();
+        this.countdownTimer = setInterval(update, 1000);
+      }
+
+      /**
+       * 移动端 Chrome 全屏沉浸模式请求与切换
+       */
+      requestFullscreenImmersive() {
+        const el = document.documentElement;
+        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) {
+          try {
+            const promise = req.call(el, { navigationUI: 'hide' });
+            if (promise && typeof promise.catch === 'function') {
+              promise.catch(() => {});
+            }
+          } catch (err) {}
+        }
+      }
+
+      toggleFullscreen() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isFs) {
+          this.requestFullscreenImmersive();
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exit) {
+            try {
+              const promise = exit.call(document);
+              if (promise && typeof promise.catch === 'function') {
+                promise.catch(() => {});
+              }
+            } catch (err) {}
+          }
+        }
+      }
+
+      updateFullscreenIcon() {
+        const icon = document.getElementById('fullscreen-icon');
+        if (!icon) return;
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        icon.innerHTML = isFs
+          ? '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>'
+          : '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>';
+      }
+
+      handleViewportResize() {
+        const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        this.camera.fov = w < 600 ? 62 : 50;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
+        this.composer.setSize(w, h);
+        this.coverShader.resize();
       }
 
       initScene() {
@@ -1308,7 +1522,7 @@
       }
 
       /**
-       * 初始化 6,000 颗可动态变形为“3D 爱心星云”的星尘粒子场
+       * 初始化 6,000 颗可动态变形为“3D 粉金爱心星云”的星尘粒子场
        */
       initStarfield() {
         this.particleCount = 6000;
@@ -1316,11 +1530,14 @@
 
         this.corridorPositions = new Float32Array(this.particleCount * 3);
         this.heartPositions = new Float32Array(this.particleCount * 3);
+        this.heartColors = new Float32Array(this.particleCount * 3);
+        this.isOuterRingFlags = new Uint8Array(this.particleCount);
         const currentPositions = new Float32Array(this.particleCount * 3);
         const colors = new Float32Array(this.particleCount * 3);
         const randomSeeds = new Float32Array(this.particleCount);
 
         const baseColor = new THREE.Color('#f3d59b');
+        const tempHeartColor = new THREE.Color();
 
         for (let i = 0; i < this.particleCount; i++) {
           const i3 = i * 3;
@@ -1345,6 +1562,7 @@
           let hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
 
           const isOuterRing = i > this.particleCount * 0.78;
+          this.isOuterRingFlags[i] = isOuterRing ? 1 : 0;
           if (isOuterRing) {
             const ringAngle = Math.random() * Math.PI * 2;
             const ringR = 7.5 + Math.random() * 8.0;
@@ -1354,11 +1572,20 @@
           } else {
             const shell = Math.pow(Math.random(), 0.35);
             const zDepth = (Math.random() - 0.5) * 6.5 * (1 - shell * 0.4);
-            const scale = 0.28 * shell;
+            const scale = 0.22 * shell;
             this.heartPositions[i3] = hx * scale;
             this.heartPositions[i3 + 1] = hy * scale + 0.8;
             this.heartPositions[i3 + 2] = -158 + zDepth;
           }
+
+          // 粉金色渐变：外环偏香槟金，爱心主体在柔粉与香槟金之间交织
+          const pinkGoldMix = isOuterRing
+            ? 0.65 + Math.random() * 0.35
+            : Math.random() * 0.85;
+          tempHeartColor.lerpColors(this.heartRosePink, this.heartChampGold, pinkGoldMix);
+          this.heartColors[i3] = tempHeartColor.r;
+          this.heartColors[i3 + 1] = tempHeartColor.g;
+          this.heartColors[i3 + 2] = tempHeartColor.b;
 
           colors[i3] = baseColor.r;
           colors[i3 + 1] = baseColor.g;
@@ -1392,20 +1619,17 @@
         canvas.height = 1040;
         const ctx = canvas.getContext('2d');
 
-        // 温润象牙白艺术卡纸底色
         const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
         grad.addColorStop(0, '#fcf9f2');
         grad.addColorStop(1, '#f2ebe0');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // 细腻纸张纤维微噪点
         ctx.fillStyle = 'rgba(180, 165, 145, 0.06)';
         for (let i = 0; i < 1800; i++) {
           ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
         }
 
-        // 相框底部精致的月份英文水印与编号
         ctx.fillStyle = '#8b775c';
         ctx.font = '600 24px "Cormorant Garamond", serif';
         ctx.textAlign = 'center';
@@ -1425,7 +1649,6 @@
         canvas.height = 920;
         const ctx = canvas.getContext('2d');
 
-        // 1. 三色油彩柔光渐变
         const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
         grad.addColorStop(0, memory.palette[0]);
         grad.addColorStop(0.5, memory.palette[1]);
@@ -1433,7 +1656,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // 2. 叠加水彩晕染光斑
         for (let b = 0; b < 4; b++) {
           const bx = canvas.width * (0.2 + ((index + b) % 4) * 0.2);
           const by = canvas.height * (0.25 + (b * 0.18));
@@ -1445,14 +1667,12 @@
           ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        // 3. 底部温柔暗调渐变衬托标题
         const bottomShade = ctx.createLinearGradient(0, canvas.height * 0.55, 0, canvas.height);
         bottomShade.addColorStop(0, 'rgba(15, 12, 22, 0)');
         bottomShade.addColorStop(1, 'rgba(15, 12, 22, 0.55)');
         ctx.fillStyle = bottomShade;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // 4. 画心内文字排印
         ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
         ctx.font = '400 24px "Cormorant Garamond", serif';
         ctx.fillText(memory.month, 52, 78);
@@ -1485,7 +1705,6 @@
         const frameDepth = 0.16;
         const zSpacing = 12.2;
 
-        // 共享材质：温润浅香槟金/象牙白立体外框 & 金属香槟金内嵌条
         const outerFrameMat = new THREE.MeshStandardMaterial({
           color: 0xf4ead8,
           roughness: 0.35,
@@ -1517,13 +1736,11 @@
           );
           group.rotation.copy(baseRot);
 
-          // 1. 立体外框背板与四周边框结构 (BoxGeometry 营造真实厚度)
           const backBoardGeo = new THREE.BoxGeometry(outerWidth, outerHeight, frameDepth * 0.6);
           const backBoardMesh = new THREE.Mesh(backBoardGeo, outerFrameMat);
           backBoardMesh.position.z = -frameDepth * 0.35;
           group.add(backBoardMesh);
 
-          // 四条立体外框压条（上下左右围合出凹槽感）
           const borderThickness = 0.12;
           const topBar = new THREE.Mesh(new THREE.BoxGeometry(outerWidth, borderThickness, frameDepth), outerFrameMat);
           topBar.position.set(0, (outerHeight - borderThickness) / 2, 0.01);
@@ -1535,7 +1752,6 @@
           rightBar.position.set((outerWidth - borderThickness) / 2, 0, 0.01);
           group.add(topBar, bottomBar, leftBar, rightBar);
 
-          // 2. 凹陷的象牙白艺术卡纸衬边 (Matboard，底部留白更宽并印有月份水印)
           const matGeo = new THREE.PlaneGeometry(matWidth, matHeight);
           const matTex = this.createMatboardTexture(mem, index);
           const matBoardMat = new THREE.MeshBasicMaterial({ map: matTex });
@@ -1543,13 +1759,11 @@
           matMesh.position.z = 0.02;
           group.add(matMesh);
 
-          // 3. 照片四周的香槟金精细内嵌金属边 (Gold Inner Fillet)
           const filletGeo = new THREE.PlaneGeometry(photoWidth + 0.06, photoHeight + 0.06);
           const filletMesh = new THREE.Mesh(filletGeo, goldTrimMat);
           filletMesh.position.set(0, 0.12, 0.028);
           group.add(filletMesh);
 
-          // 4. 照片主体画心平面
           const photoGeo = new THREE.PlaneGeometry(photoWidth, photoHeight);
           const placeholderTex = this.createArtisticPlaceholderTexture(mem, index);
           const photoMat = new THREE.MeshBasicMaterial({
@@ -1569,7 +1783,6 @@
           photoMesh.userData = { index };
           group.add(photoMesh);
 
-          // 5. 外框流光金线描边（在深邃星河中清晰勾勒相框轮廓）
           const edgesGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(outerWidth + 0.02, outerHeight + 0.02, frameDepth + 0.02));
           const edgesMat = new THREE.LineBasicMaterial({
             color: 0xf3d59b,
@@ -1630,14 +1843,13 @@
         finaleDot.addEventListener('click', (e) => {
           e.stopPropagation();
           this.closeSpotlight();
+          const finaleOverlay = document.getElementById('finale-overlay');
+          finaleOverlay.scrollTop = 0;
           this.targetProgress = this.maxProgress;
         });
         rail.appendChild(finaleDot);
       }
 
-      /**
-       * 初始化弹窗内的 12 句独白文案编辑器
-       */
       initQuoteEditorUI() {
         const listEl = document.getElementById('quote-editor-list');
         MEMORIES.forEach((mem, idx) => {
@@ -1686,15 +1898,31 @@
       }
 
       bindEvents() {
-        // 1. 开场按钮：油彩封面如薄雾般消融，进入 3D 星河
+        // 1. 开场按钮：请求全屏沉浸模式 + 油彩消融进入 3D 星河
         document.getElementById('enter-btn').addEventListener('click', () => {
           this.started = true;
+          this.requestFullscreenImmersive();
           this.piano.start();
           const prologueEl = document.getElementById('prologue-screen');
           prologueEl.classList.add('fade-out');
           setTimeout(() => {
             this.coverShader.stop();
+            if (this.countdownTimer) clearInterval(this.countdownTimer);
           }, 1600);
+        });
+
+        // 全屏切换按钮
+        document.getElementById('fullscreen-toggle-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.toggleFullscreen();
+        });
+        document.addEventListener('fullscreenchange', () => {
+          this.updateFullscreenIcon();
+          this.handleViewportResize();
+        });
+        document.addEventListener('webkitfullscreenchange', () => {
+          this.updateFullscreenIcon();
+          this.handleViewportResize();
         });
 
         // 2. 音乐静音切换
@@ -1716,9 +1944,45 @@
           this.closeSpotlight();
         });
 
-        // 4. 终幕按钮交互
+        // 4. 终幕交互：触碰舞台区域可让粉金爱心脉冲，顶部向下滑动可回到长廊
+        const finaleOverlay = document.getElementById('finale-overlay');
+        const finaleStage = document.getElementById('finale-stage');
+
+        finaleStage.addEventListener('click', () => {
+          if (!this.isFinale) return;
+          this.heartPulseBoost = 1.4;
+          this.piano.playPianoTone(659.25, 3.0, 0.08);
+        });
+
+        finaleOverlay.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            this.finaleTouchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        finaleOverlay.addEventListener('touchmove', (e) => {
+          if (!this.isFinale || e.touches.length === 0) return;
+          const dy = e.touches[0].clientY - this.finaleTouchStartY;
+          // 当在终幕顶部继续向下拉动时，退回十二月记忆长廊
+          if (finaleOverlay.scrollTop <= 2 && dy > 28) {
+            this.targetProgress = 11.4;
+          }
+        }, { passive: true });
+
+        finaleOverlay.addEventListener('wheel', (e) => {
+          if (!this.isFinale) return;
+          if (finaleOverlay.scrollTop <= 2 && e.deltaY < -10) {
+            this.targetProgress = THREE.MathUtils.clamp(
+              this.targetProgress + e.deltaY * 0.004,
+              0,
+              this.maxProgress
+            );
+          }
+        }, { passive: true });
+
         document.getElementById('replay-btn').addEventListener('click', (e) => {
           e.stopPropagation();
+          finaleOverlay.scrollTop = 0;
           this.targetProgress = 0;
         });
         document.getElementById('heart-pulse-btn').addEventListener('click', (e) => {
@@ -1837,7 +2101,7 @@
         window.addEventListener('mouseup', (e) => onPointerUp(e.clientX, e.clientY));
 
         window.addEventListener('wheel', (e) => {
-          if (!this.started || this.activeCardIndex !== -1) return;
+          if (!this.started || this.activeCardIndex !== -1 || this.isFinale) return;
           this.targetProgress = THREE.MathUtils.clamp(
             this.targetProgress + e.deltaY * 0.0022,
             0,
@@ -1852,15 +2116,10 @@
           }
         });
 
-        window.addEventListener('resize', () => {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          this.camera.fov = w < 600 ? 62 : 50;
-          this.camera.aspect = w / h;
-          this.camera.updateProjectionMatrix();
-          this.renderer.setSize(w, h);
-          this.composer.setSize(w, h);
-        });
+        window.addEventListener('resize', () => this.handleViewportResize());
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', () => this.handleViewportResize());
+        }
       }
 
       getMoodColor(progress) {
@@ -1891,13 +2150,20 @@
         const swipeHint = document.getElementById('swipe-hint');
         const finaleOverlay = document.getElementById('finale-overlay');
 
-        if (this.scrollProgress > 12.15) {
+        if (this.targetProgress >= 12.15 && !this.isDragging) {
+          this.targetProgress = this.maxProgress;
+        }
+
+        if (this.scrollProgress > 12.35) {
           this.isFinale = true;
           chapterEl.textContent = 'FINALE · NEW YEAR';
-          moodEl.textContent = '终幕 · 星河汇聚';
+          moodEl.textContent = '终幕 · 粉金星心';
           swipeHint.style.opacity = '0';
           finaleOverlay.classList.add('visible');
         } else {
+          if (this.isFinale) {
+            finaleOverlay.scrollTop = 0;
+          }
           this.isFinale = false;
           finaleOverlay.classList.remove('visible');
           const memIdx = Math.min(Math.floor(this.scrollProgress + 0.4), 11);
@@ -1949,10 +2215,13 @@
         this.pointLight.position.set(this.camera.position.x, this.camera.position.y + 2, camZ - 4);
 
         const moodColor = this.getMoodColor(this.scrollProgress);
-        this.pointLight.color.lerp(moodColor, 0.08);
+        const morphFactor = THREE.MathUtils.smoothstep(this.scrollProgress, 11.35, 12.55);
+
+        // 终幕时灯光柔和过渡到粉金色
+        const targetLightColor = moodColor.clone().lerp(this.heartLightColor, morphFactor);
+        this.pointLight.color.lerp(targetLightColor, 0.08);
         this.bloomPass.strength = 0.56 + this.noteShimmer * 0.26 + this.heartPulseBoost * 0.32;
 
-        const morphFactor = THREE.MathUtils.smoothstep(this.scrollProgress, 11.4, 12.65);
         const posAttr = this.starfield.geometry.attributes.position;
         const colAttr = this.starfield.geometry.attributes.color;
         const posArr = posAttr.array;
@@ -1960,6 +2229,14 @@
 
         const beat = Math.pow(Math.sin(elapsed * 3.1), 8) * 0.12 + this.heartPulseBoost * 0.18;
         const heartScale = 1 + beat;
+
+        // 爱心主体在正面左右 +-25° 优雅摆动以保持清晰轮廓，外圈星环保持 360° 旋转
+        const heartSwayAngle = Math.sin(elapsed * 0.65) * 0.44;
+        const ringRotAngle = elapsed * 0.35;
+        const cosHeart = Math.cos(heartSwayAngle);
+        const sinHeart = Math.sin(heartSwayAngle);
+        const cosRing = Math.cos(ringRotAngle);
+        const sinRing = Math.sin(ringRotAngle);
 
         for (let i = 0; i < this.particleCount; i++) {
           const i3 = i * 3;
@@ -1969,22 +2246,29 @@
           const cy = this.corridorPositions[i3 + 1] + Math.cos(elapsed * 0.35 + seed) * 0.35;
           const cz = this.corridorPositions[i3 + 2];
 
-          const rotAngle = elapsed * 0.35;
           const rawHx = this.heartPositions[i3] * heartScale;
           const rawHy = this.heartPositions[i3 + 1] * heartScale + Math.sin(elapsed * 1.5 + seed) * 0.08;
           const rawHz = this.heartPositions[i3 + 2] + 158;
 
-          const hx = rawHx * Math.cos(rotAngle) - rawHz * Math.sin(rotAngle);
-          const hz = rawHx * Math.sin(rotAngle) + rawHz * Math.cos(rotAngle) - 158;
+          const isRing = this.isOuterRingFlags[i];
+          const cosA = isRing ? cosRing : cosHeart;
+          const sinA = isRing ? sinRing : sinHeart;
+
+          const hx = rawHx * cosA - rawHz * sinA;
+          const hz = rawHx * sinA + rawHz * cosA - 158;
 
           posArr[i3] = THREE.MathUtils.lerp(cx, hx, morphFactor);
           posArr[i3 + 1] = THREE.MathUtils.lerp(cy, rawHy, morphFactor);
           posArr[i3 + 2] = THREE.MathUtils.lerp(cz, hz, morphFactor);
 
           const twinkle = 0.78 + 0.22 * Math.sin(elapsed * 2.2 + seed) + this.noteShimmer * 0.35;
-          colArr[i3] = Math.min(1, moodColor.r * twinkle);
-          colArr[i3 + 1] = Math.min(1, moodColor.g * twinkle);
-          colArr[i3 + 2] = Math.min(1, moodColor.b * twinkle);
+          const baseR = THREE.MathUtils.lerp(moodColor.r, this.heartColors[i3], morphFactor);
+          const baseG = THREE.MathUtils.lerp(moodColor.g, this.heartColors[i3 + 1], morphFactor);
+          const baseB = THREE.MathUtils.lerp(moodColor.b, this.heartColors[i3 + 2], morphFactor);
+
+          colArr[i3] = Math.min(1, baseR * twinkle);
+          colArr[i3 + 1] = Math.min(1, baseG * twinkle);
+          colArr[i3 + 2] = Math.min(1, baseB * twinkle);
         }
         posAttr.needsUpdate = true;
         colAttr.needsUpdate = true;
